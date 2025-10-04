@@ -74,7 +74,20 @@ Finished supabase init.
 
 
 # トラブルシュート
-- DBを作り直したい
+- Supabaseの起動に失敗した時にDBを作り直したい。
   1. `docker compose down -v` してsupabaseを停止する。
   2. `supabase-example/volumes/db/data` を削除する。
   3. `docker compose up -d` でsupabaseを起動する。 
+
+- storageにファイルアップロードできない
+  - `StorageApiError: The file system does not support extended attributes or has the feature disabled.` のエラーの場合
+    - docker-compose.ymlを修正する
+      ```
+        storage:
+          volumes:
+            # - ./volumes/storage:/var/lib/storage:z
+            - storage_data:/var/lib/storage:z # storage_dataに変更
+
+      volumes:
+        storage_data: {} # 追加
+      ```
